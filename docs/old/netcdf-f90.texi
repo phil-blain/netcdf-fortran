@@ -4954,7 +4954,7 @@ NF90_ENDDEF is called.
 @heading Usage 
 
 @example
-NF90_DEF_VAR_FILL(INTEGER NCID, INTEGER VARID, INTEGER NO_FILL, FILL_VALUE);
+NF90_DEF_VAR_FILL(INTEGER NCID, INTEGER VARID, INTEGER NO_FILL, FILL);
 @end example
 
 @table @code
@@ -4973,7 +4973,7 @@ variable is defined, but before it is committed to disk (i.e. before
 the first NF90_ENDDEF after the NF90_DEF_VAR.) For classic and 64-bit
 offset file, the no_fill mode may be turned on and off at any time.
 
-@item FILL_VALUE
+@item FILL
 A value which will be used as the fill value for the variable. Must be
 the same type as the variable. This will be written to a _FillValue
 attribute, created for this purpose. If NULL, this argument will be
@@ -5028,7 +5028,7 @@ variable in a netCDF-4 file.
 @heading Usage 
 
 @example
-NF90_INQ_VAR_FILL(INTEGER NCID, INTEGER VARID, INTEGER NO_FILL, FILL_VALUE)
+NF90_INQ_VAR_FILL(INTEGER NCID, INTEGER VARID, INTEGER NO_FILL, FILL)
 @end example
 
 @table @code
@@ -5043,7 +5043,7 @@ Variable ID.
 An integer which will get a 1 if no_fill mode is set for this
 variable, and a zero if it is not set
 
-@item FILL_VALUE
+@item FILL
 This will get the fill value for this variable. This
 parameter will be ignored if it is NULL.
 
@@ -5127,9 +5127,9 @@ example, 2 indicates a matrix, 1 indicates a vector, and 0 means the
 variable is a scalar with no dimensions.
  
 @item dimids
-Returned vector of *ndimsp dimension IDs corresponding to the
+Returned vector of `ndims` dimension IDs corresponding to the
 variable dimensions. The caller must allocate enough space for a
-vector of at least *ndimsp integers to be returned. The maximum
+vector of at least `ndims` integers to be returned. The maximum
 possible number of dimensions for a variable is given by the
 predefined constant NF90_MAX_VAR_DIMS.
  
@@ -5179,7 +5179,7 @@ The specified netCDF ID does not refer to an open netCDF dataset.
 
 @heading Example 
 
-Here is an example using NF90_INQ_VAR to find out about a variable named
+Here is an example using NF90_INQUIRE_VARIABLE to find out about a variable named
 rh in an existing netCDF dataset named foo.nc:
 
 @example
@@ -6428,7 +6428,8 @@ For NF90_INQ_ATTNAME, the input attribute number; for NF90_INQ_ATTID, the
 returned attribute number. The attributes for each variable are
 numbered from 1 (the first attribute) to NATTS, where NATTS is the
 number of attributes for the variable, as returned from a call to
-NF90_INQ_VARNATTS.
+NF90_INQUIRE_VARIABLE, or the number of global attributes, as returned
+from a call to NF90_INQUIRE.
 
 (If you already know an attribute name, knowing its number is not very
 useful, because accessing information about an attribute requires its

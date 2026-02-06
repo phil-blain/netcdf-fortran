@@ -390,7 +390,7 @@ NF90\_ENDDEF is called.
 
 ~~~~.fortran
 
-NF90_DEF_VAR_FILL(INTEGER NCID, INTEGER VARID, INTEGER NO_FILL, FILL_VALUE);
+NF90_DEF_VAR_FILL(INTEGER NCID, INTEGER VARID, INTEGER NO_FILL, FILL);
 
 ~~~~
 
@@ -415,12 +415,14 @@ NF90_DEF_VAR_FILL(INTEGER NCID, INTEGER VARID, INTEGER NO_FILL, FILL_VALUE);
     64-bit offset file, the no\_fill mode may be turned on and off at
     any time.
 
-`FILL_VALUE`
+`FILL`
 
 :   A value which will be used as the fill value for the variable. Must
     be the same type as the variable. This will be written to a
     \_FillValue attribute, created for this purpose. If NULL, this
-    argument will be ignored.
+    argument will be ignored. Last sentence is false, this argument can't be null() in the F90 interface.
+    It does not seem to be possible either in the F77 interface as there is no explicit interface. However
+    it is possible to ommit this argument...
 
 
 
@@ -481,7 +483,7 @@ variable in a netCDF-4 file.
 
 ~~~~.fortran
 
-NF90_INQ_VAR_FILL(INTEGER NCID, INTEGER VARID, INTEGER NO_FILL, FILL_VALUE)
+NF90_INQ_VAR_FILL(INTEGER NCID, INTEGER VARID, INTEGER NO_FILL, FILL)
 
 ~~~~
 
@@ -500,7 +502,7 @@ NF90_INQ_VAR_FILL(INTEGER NCID, INTEGER VARID, INTEGER NO_FILL, FILL_VALUE)
 :   An integer which will get a 1 if no\_fill mode is set for this
     variable, and a zero if it is not set
 
-`FILL_VALUE`
+`FILL`
 
 :   This will get the fill value for this variable. This parameter will
     be ignored if it is NULL.
@@ -771,9 +773,9 @@ netCDF-4/HDF5 file.
 
 `dimids`
 
-:   Returned vector of \*ndimsp dimension IDs corresponding to the
+:   Returned vector of `ndims` dimension IDs corresponding to the
     variable dimensions. The caller must allocate enough space for a
-    vector of at least \*ndimsp integers to be returned. The maximum
+    vector of at least `ndims` integers to be returned. The maximum
     possible number of dimensions for a variable is given by the
     predefined constant NF90\_MAX\_VAR\_DIMS.
 
@@ -839,7 +841,7 @@ errors include:
 
 ## Example
 
-Here is an example using NF90\_INQ\_VAR to find out about a variable
+Here is an example using NF90\_INQUIRE\_VARIABLE to find out about a variable
 named rh in an existing netCDF dataset named foo.nc:
 
 
@@ -1490,6 +1492,7 @@ netCDF variable.
 
 
 
+~~~~.fortran
 
  use netcdf
  implicit none
@@ -1521,6 +1524,7 @@ netCDF variable.
  if(status /= nf90_NoErr) call handle_err(status)
 
 
+~~~~
 
 
 Here is an example using NF90\_GET\_VAR to read a section of the

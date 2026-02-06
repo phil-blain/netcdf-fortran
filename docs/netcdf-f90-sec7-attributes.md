@@ -238,7 +238,8 @@ an attribute ID.
     NF90\_INQ\_ATTID, the returned attribute number. The attributes for
     each variable are numbered from 1 (the first attribute) to NATTS,
     where NATTS is the number of attributes for the variable, as
-    returned from a call to NF90\_INQ\_VARNATTS.
+    returned from a call to NF90\_INQUIRE\_VARIABLE, or the number
+    of global attributes, as returned from a call to NF90\_INQUIRE.
 
     (If you already know an attribute name, knowing its number is not
     very useful, because accessing information about an attribute

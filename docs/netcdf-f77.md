@@ -6127,9 +6127,9 @@ INTEGER FUNCTION NF_INQ_VARNATTS (INTEGER NCID, INTEGER VARID,
     variable is a scalar with no dimensions.
 
  `dimids`
-:   Returned vector of \*ndimsp dimension IDs corresponding to the
+:   Returned vector of `ndims` dimension IDs corresponding to the
     variable dimensions. The caller must allocate enough space for a
-    vector of at least \*ndimsp integers to be returned. The maximum
+    vector of at least `ndims` integers to be returned. The maximum
     possible number of dimensions for a variable is given by the
     predefined constant NF\_MAX\_VAR\_DIMS.
 

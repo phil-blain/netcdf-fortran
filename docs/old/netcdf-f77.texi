@@ -6578,9 +6578,9 @@ example, 2 indicates a matrix, 1 indicates a vector, and 0 means the
 variable is a scalar with no dimensions.
  
 @item dimids
-Returned vector of *ndimsp dimension IDs corresponding to the
+Returned vector of `ndims` dimension IDs corresponding to the
 variable dimensions. The caller must allocate enough space for a
-vector of at least *ndimsp integers to be returned. The maximum
+vector of at least `ndims` integers to be returned. The maximum
 possible number of dimensions for a variable is given by the
 predefined constant NF_MAX_VAR_DIMS.
  

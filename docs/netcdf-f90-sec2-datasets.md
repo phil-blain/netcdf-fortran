@@ -763,7 +763,7 @@ netCDF dataset named foo.nc and release its netCDF ID:
 
 
 
-2.10 NF90_INQUIRE Family {#f90-nf90_inquire-family}
+2.10 NF90_INQUIRE {#f90-nf90_inquire}
 =========================
 
 The NF90\_INQUIRE subroutine returns information about an open netCDF
